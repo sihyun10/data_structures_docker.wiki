@@ -22,6 +22,8 @@ BSTNode* searchBSTNode(BSTNode* node, int value) {
 }
 ```
 
+<br>
+
 [동작 과정]  
 
 현재 트리 상태가 아래와 같다고 가정하자.  
