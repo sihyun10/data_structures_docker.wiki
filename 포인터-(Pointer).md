@@ -121,14 +121,24 @@ malloc으로 얻은 메모리는 꼭 `free()`로 해제해주어야한다
 malloc 함수로 동적으로 메모리를 할당하면 유연한 크기 조절 가능해진다  
 메모리를 다 쓰면 반드시 free()로 해제해주어야한다  
 
+---
 
- 
+### 이중 포인터 (포인터의 포인터)   
 
+포인터 변수를 가리키는 또 다른 포인터 변수를 뜻함  
 
+```c
+int a = 3;
+int* b = &a;
+int** c = &b;
+```
 
+![Double pointer](https://github.com/user-attachments/assets/f522ccf7-483a-469e-aa1a-a077f03c2c85)  
 
+---
 
+<포인터 이해 짤>  
 
+![pointer_gif](https://github.com/user-attachments/assets/aba8c778-7e0e-458b-b01f-dd5c2fc3b1d8)
 
-
-
+  
