@@ -63,6 +63,11 @@ $ gcc main.o -o main.exe
 
 ![GCC 설명](https://github.com/user-attachments/assets/6f49b599-410b-4c87-b0f7-2538f6734ba3)
 
+---
+
+(참고 블로그)  
+- [GCC가 무엇인가요?](https://eunjinii.tistory.com/20)
+
   
 
 
