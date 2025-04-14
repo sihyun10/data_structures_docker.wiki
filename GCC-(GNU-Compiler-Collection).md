@@ -65,7 +65,7 @@ $ gcc main.o -o main.exe
 
 ---
 
-(참고 블로그)  
+(참고한 블로그 주소)  
 - [GCC가 무엇인가요?](https://eunjinii.tistory.com/20)
 
   
