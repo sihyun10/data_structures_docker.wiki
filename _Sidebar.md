@@ -11,3 +11,9 @@
   * [BST의 3가지 연산 中 삽입](https://github.com/sihyun10/data_structures_docker/wiki/BST%EC%9D%98-3%EA%B0%80%EC%A7%80-%EC%97%B0%EC%82%B0-%E4%B8%AD-%EC%82%BD%EC%9E%85)
   * [BST의 3가지 연산 中 탐색](https://github.com/sihyun10/data_structures_docker/wiki/BST%EC%9D%98-3%EA%B0%80%EC%A7%80-%EC%97%B0%EC%82%B0-%E4%B8%AD-%ED%83%90%EC%83%89)
   * [BST의 3가지 연산 中 삭제](https://github.com/sihyun10/data_structures_docker/wiki/BST%EC%9D%98-3%EA%B0%80%EC%A7%80-%EC%97%B0%EC%82%B0-%E4%B8%AD-%EC%82%AD%EC%A0%9C)
+
+---
+
+## 마주친 문제들  
+
+* [LinkedList 5번문제](https://github.com/sihyun10/data_structures_docker/wiki/Q5_A_LL.c-(frontBackSplitLinkedList-%ED%95%A8%EC%88%98))
