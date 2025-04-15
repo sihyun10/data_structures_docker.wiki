@@ -23,11 +23,11 @@ Aborted
 ```
 
 원본 리스트의 포인터 끊기  
-- ll->head = NULL; 과 ll->size = 0; 의 코드를 추가해, ll 원본 리스트의 head, size를 초기화 시켜준다.  
+- `ll->head = NULL;` 과 `ll->size = 0;` 의 코드를 추가해, `ll` 원본 리스트의 head, size를 초기화 시켜준다.  
 - removeAllItems()를 호출할 때 원본 리스트를 잘못 해제하는 문제는 발생하지 않게 된다.  
 
-`resultFrontList`와 `resultBackList`에서만 메모리 해제 진행하여 오류 발생하지 않도록 했다.  
-(두 리스트는 각자 독립적으로 관리되며 메모리 해제도 따로)  
+즉 ll(원본 리스트)를 `resultFrontList`와 `resultBackList` 두 개의 리스트로 소유권을 넘겨주었기 때문에  
+원본 리스트를 초기화(NULL과 0) 해준거다. 
 
 ---
 
