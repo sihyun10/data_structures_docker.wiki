@@ -49,5 +49,197 @@
 이제 원래 7이 있었던 자리는 필요 없으므로, 그 자리에 있던 7을 삭제한다.  
 (즉 후속 노드가 트리에서 중복되지 않도록 하기 위해서)  
 
+---
 
+### 전체 코드  
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Node {
+  int value;
+  struct Node* left;
+  struct Node* right;
+} Node;
+
+Node* createNode(int value) {
+  Node* newNode = (Node*)malloc(sizeof(Node));
+  newNode->value = value;
+  newNode->left = NULL;
+  newNode->right = NULL;
+  return newNode;
+}
+
+//오른쪽 서브트리에서 가장 작은 값 (후속 노드 찾는 함수)
+Node* findMin(Node* node) {
+  while (node && node->left != NULL) {
+    node = node->left;
+  }
+  return node;
+}
+
+Node* deleteNode(Node* root, int value) {
+  if (root == NULL) {
+    return root;
+  }
+
+  if (value < root->value) {
+    root->left = deleteNode(root->left, value);
+  } else if (value > root->value) {
+    root->right = deleteNode(root->right, value);
+  } else {
+    //삭제할 노드를 찾은 경우다!
+    
+    // 1. 삭제할 노드가 자식이 없는 경우
+    if (root->left == NULL && root->right == NULL) {
+      free(root);
+      root = NULL;
+    }
+
+    // 2. 삭제할 노드가 하나의 자식만 있는 경우
+    else if (root->left == NULL) {
+      Node* temp = root;
+      root = root->right;
+      free(temp);
+    } else if (root->right == NULL) {
+      Node* temp = root;
+      root = root->left;
+      free(temp);
+    }
+
+    // 3.삭제할 노드가 두 개의 자식을 가지고 있는 경우
+    else {
+      Node* temp = findMin(root->right);
+      root->value = temp->value; //후속 노드 값을 현재 노드에 복사
+      root->right = deleteNode(root->right, temp->value);
+    }
+  }
+  return root;
+}
+```
+
+#### main() 코드  
+```c
+int main() {
+  Node* root = createNode(10);
+  root->left = createNode(5);
+  root->right = createNode(15);
+  root->left->left = createNode(3);
+  root->left->right = createNode(7);
+  root->right->left = createNode(12);
+  root->right->right = createNode(20);
+```
+
+```
+       10
+      /  \
+     5    15
+    / \    / \
+   3   7  12  20
+```
+위와 같은 트리가 만들어진다.  
+
+---
+
+그럼 이제 3가지 경우로 삭제해보자!  
+
+#### 3. 자식이 두 개인 경우  
+
+```c
+Node* findMin(Node* node) {
+  while (node && node->left != NULL) {
+    node = node->left;
+  }
+  return node;
+}
+
+    // 3.삭제할 노드가 두 개의 자식을 가지고 있는 경우
+    else {
+      Node* temp = findMin(root->right);
+      root->value = temp->value; //후속 노드 값을 현재 노드에 복사
+      root->right = deleteNode(root->right, tmep->value); //후속 노드 있었던 위치에서 해당 값 다시 재귀적으로 삭제   
+}  
+```
+
+```c
+  root = deleteNode(root, 5); //5를 삭제
+```
+
+- 오른쪽 서브트리에서 가장 작은 값(후속노드 = 7)을 찾는다  
+- 그 값을 현재 노드의 값으로 대체하고, 후속 노드 삭제한다  
+
+```
+       10
+      /  \
+     7    15
+    /     / \
+   3     12  20
+```
+
+<br>
+
+#### 1. 자식이 없는 경우  
+
+```c
+    // 1. 삭제할 노드가 자식이 없는 경우
+    if (root->left == NULL && root->right == NULL) {
+      free(root);
+      root = NULL;
+    }
+```
+
+- 단순히 노드를 삭제하고 NULL로 설정해주면 된다.
+
+```c
+  root = deleteNode(root, 3);  
+```
+
+```
+       10
+      /  \
+     7    15
+         / \
+        12  20
+```
+
+<br>
+
+12를 삭제했다는 가정 하에 아래 그림과 같다.  
+
+```
+       10
+      /  \
+     7   15
+           \
+           20
+```
+
+#### 2. 하나의 자식만 있는 경우 
+
+그 자식 노드를 삭제할 노드의 위치로 끌어올리는 방식으로 처리된다  
+
+```c
+    else if (root->left == NULL) {
+      Node* temp = root;
+      root = root->right;
+      free(temp);
+    } else if (root->right == NULL) {
+      Node* temp = root;
+      root = root->left;
+      free(temp);
+    }
+```
+
+```c
+  root = deleteNode(root, 15);
+```
+
+- 현재 경우는 root->left == NULL 인경우   
+  - 현재 삭제하려는 노드(root)를 임시 포인터 temp에 저장한다  
+    - 왜 저장하냐? root를 다른 노드로 바꿀꺼라서 기존 노드를 free()로 삭제하려면 잠깐 저장해둬야한다
+  - root = root->right; (현재 노드인 root삭제하고, 그 자리에 오른쪽 자식이 대신 오게끔)  
+    - root->20를 가리키게 된다
+  - free(temp); 아까 임시로 저장해뒀던 삭제할 노드를 메모리에서 해제(제거)
+    - 15를 메모리에서 해제
 
