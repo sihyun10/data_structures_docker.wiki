@@ -16,4 +16,10 @@
 
 ## 마주친 문제들  
 
-* [LinkedList 5번문제](https://github.com/sihyun10/data_structures_docker/wiki/Q5_A_LL.c-(frontBackSplitLinkedList-%ED%95%A8%EC%88%98))
+* [LinkedList 5번문제](https://github.com/sihyun10/data_structures_docker/wiki/Q5_A_LL.c-(frontBackSplitLinkedList-%ED%95%A8%EC%88%98)) 
+
+---
+
+### 그 외  
+
+* [컴파일 수행 명령어](https://github.com/sihyun10/data_structures_docker/wiki/%EC%BB%B4%ED%8C%8C%EC%9D%BC-%EC%88%98%ED%96%89-%EB%AA%85%EB%A0%B9%EC%96%B4)
