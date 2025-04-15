@@ -27,7 +27,8 @@ Aborted
 - removeAllItems()를 호출할 때 원본 리스트를 잘못 해제하는 문제는 발생하지 않게 된다.  
 
 즉 ll(원본 리스트)를 `resultFrontList`와 `resultBackList` 두 개의 리스트로 소유권을 넘겨주었기 때문에  
-원본 리스트를 초기화(NULL과 0) 해준거다. 
+원본 리스트를 초기화(NULL과 0) 해준거다.  
+초기화 해줌으로써 이제 ll은 빈 리스트가 되었기에 main()에서 removeAllItems()에서도 문제 없이 동작하게 된거다.
 
 ---
 
